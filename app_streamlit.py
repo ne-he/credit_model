@@ -28,6 +28,26 @@ from preprocessing import (
 MODEL_PATH = "artifacts/credit_score_pipeline.pkl"
 NUMERIC_COLS = NUM_NORMAL_COLS + NUM_SKEWED_COLS
 
+# Konfigurasi step & min per kolom numerik supaya tombol +/- terasa wajar.
+COL_CONFIG = {
+    "Credit_Utilization_Ratio": {"step": 0.5,    "min_value": 0.0},
+    "Credit_History_Months":    {"step": 1.0,    "min_value": 0.0},
+    "Annual_Income":            {"step": 1000.0, "min_value": 0.0},
+    "Monthly_Inhand_Salary":    {"step": 100.0,  "min_value": 0.0},
+    "Num_Bank_Accounts":        {"step": 1.0,    "min_value": 0.0},
+    "Num_Credit_Card":          {"step": 1.0,    "min_value": 0.0},
+    "Interest_Rate":            {"step": 1.0,    "min_value": 0.0},
+    "Num_of_Loan":              {"step": 1.0,    "min_value": 0.0},
+    "Delay_from_due_date":      {"step": 1.0,    "min_value": -30.0},
+    "Num_of_Delayed_Payment":   {"step": 1.0,    "min_value": 0.0},
+    "Changed_Credit_Limit":     {"step": 1.0,    "min_value": -100.0},
+    "Num_Credit_Inquiries":     {"step": 1.0,    "min_value": 0.0},
+    "Outstanding_Debt":         {"step": 100.0,  "min_value": 0.0},
+    "Total_EMI_per_month":      {"step": 10.0,   "min_value": 0.0},
+    "Amount_invested_monthly":  {"step": 10.0,   "min_value": 0.0},
+    "Monthly_Balance":          {"step": 100.0,  "min_value": 0.0},
+}
+
 # Pilihan kategori yang dikenal model (sesuai data training).
 CATEGORY_OPTIONS = {
     "Credit_Mix": ["Good", "Standard", "Bad", "Unknown"],
@@ -57,7 +77,13 @@ def main():
     col1, col2 = st.columns(2)
     for i, col in enumerate(NUMERIC_COLS):
         target_col = col1 if i % 2 == 0 else col2
-        data[col] = target_col.number_input(col.replace("_", " "), min_value=0.0, value=0.0)
+        cfg = COL_CONFIG.get(col, {"step": 1.0, "min_value": 0.0})
+        data[col] = target_col.number_input(
+            col.replace("_", " "),
+            min_value=cfg["min_value"],
+            value=cfg["min_value"],
+            step=cfg["step"],
+        )
 
     # --- Input kategorikal ---
     st.subheader("Data Kategorikal")

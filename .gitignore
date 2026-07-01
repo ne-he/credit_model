@@ -1,4 +1,4 @@
-artifacts/*.pkl
+# artifacts/*.pkl  # dipush ke repo (30MB setelah compress)
 __pycache__/
 *.pyc
 .venv/
