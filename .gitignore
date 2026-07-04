@@ -1,7 +1,17 @@
-# artifacts/*.pkl  # dipush ke repo (30MB setelah compress)
+# artifacts/*.pkl  # sengaja di-commit (~30MB setelah compress) biar app langsung jalan
 __pycache__/
 *.pyc
 .venv/
 mlruns/
 mlflow.db
 ingested/
+
+# dataset: tidak di-commit (ada kolom Name/SSN sintetis + ukurannya besar).
+# download dari Kaggle, lihat bagian Dataset di README.
+data_C.csv
+
+# file kerjaan/submission yang bukan bagian project
+final/
+Dokumentasi.docx
+Dokumentasi.pdf
+*.zip

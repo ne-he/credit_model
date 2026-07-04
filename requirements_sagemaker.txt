@@ -1,0 +1,31 @@
+# requirements_sagemaker.txt, KHUSUS untuk retrain pipeline di SageMaker (Soal 2a)
+# =================================================================================
+# Dipakai di env conda terpisah bernama py39train (Python 3.9), BUKAN di kernel
+# default notebook. Alasan versi-versi di bawah:
+#   - Container endpoint SageMaker SKLearn resmi paling tinggi cuma 1.2-1
+#     (sklearn 1.2.x, Python 3.9). Versi training WAJIB sama persis dengan versi
+#     serving: kalau beda, joblib.load di endpoint gagal dengan error
+#     "node array from the pickle has an incompatible dtype". Makanya sklearn
+#     di sini dipin 1.2.2, dan container endpoint juga dipin 1.2.2 (lewat
+#     code/requirements.txt yang ditulis otomatis oleh deploy_endpoint.ipynb Sel 5).
+#   - scikit-learn 1.8.0 (versi laptop, Python 3.14) tidak tersedia untuk Python 3.9.
+#   - xgboost==2.0.0 dipakai untuk perbandingan 5 model, kompatibel dengan sklearn 1.2.x
+#     (xgboost >= ~2.1 dan scikit-learn >= 1.6 saling tidak cocok: __sklearn_tags__).
+#   - pandas 2.2+ di Python < 3.11 bentrok dengan numpy 2.x (ResolutionImpossible).
+#
+# Cara pakai di SageMaker (dari Terminal Jupyter):
+#   conda create -n py39train python=3.9 -y
+#   conda activate py39train
+#   cd ~/SageMaker
+#   pip install -r requirements_sagemaker.txt
+#   python pipeline.py
+#
+# Catatan: boto3 & sagemaker SDK sudah pre-installed di env default, JANGAN diinstall
+# ulang (dependency tree-nya berat dan bisa bikin /tmp penuh: Errno 28 No space left).
+
+scikit-learn==1.2.2
+numpy==1.26.0
+pandas==2.1.0
+xgboost==2.0.0
+joblib>=1.3.0
+mlflow>=2.9.0

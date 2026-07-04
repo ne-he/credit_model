@@ -1,0 +1,11 @@
+# cloud/requirements.txt, untuk EC2 yang menjalankan cloud/app_streamlit.py
+# ==========================================================================
+# App Streamlit versi cloud TIDAK memuat file .pkl sama sekali; dia hanya
+# mengirim input ke endpoint SageMaker lewat boto3. Jadi di EC2 tidak perlu
+# scikit-learn/xgboost/numpy versi tertentu, cukup tiga library ini.
+# (Versi ML yang ketat hanya dibutuhkan DI DALAM container endpoint,
+#  itu diatur lewat code/requirements.txt yang dibuat deploy_endpoint.ipynb.)
+
+streamlit>=1.30.0
+boto3>=1.28.0
+pandas>=2.0.0
